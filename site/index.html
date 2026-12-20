@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Dreamsbox — Agence digitale à Sarrebourg, Moselle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Phudu:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/mock.css">
+<style>
+/* Maquette retenue — base « Studio clair » : fond gris-bleu très clair, encre navy, un panneau de couleur par univers,
+   mockups flottants. Références : Clay (respiration, rangées alternées), Webama (panneaux colorés + UI réelles). */
+:root{--bg:#f2f4f8;--surface:#fff;--ink:#0b1430;--mut:#5b6478;--line:#dfe4ee;
+  --acq:#ff6a3d;--acq-t:#ffe7dd;--ai:#0fb5e6;--ai-t:#d9f4fd;--sol:#2b3fe8;--sol-t:#e2e5ff;
+  --mk-acc:var(--sol);--mk-acc2:var(--acq);--mk-ink:var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.2vw,5.4rem)}h2{font-size:clamp(2rem,4.2vw,3.5rem)}h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:.6em;align-items:center}
+.eyebrow::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--c,var(--sol))}
+.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--mut);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:99px;font-weight:600;font-size:.98rem;background:var(--ink);color:#fff;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--sol)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(4px)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-weight:700;font-size:1.2rem;letter-spacing:-.03em;display:flex;align-items:center;gap:.5em}
+.logo::before{content:"";width:1.3em;height:1.3em;border-radius:.35em;background:conic-gradient(from 210deg,var(--ai),var(--sol),var(--acq),var(--ai))}
+.nav nav{display:flex;gap:2rem;font-size:.95rem;font-weight:500}.nav nav a:hover{color:var(--sol)}
+@media(max-width:860px){.nav nav{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding-block:clamp(2.5rem,6vw,5.5rem) clamp(3rem,7vw,6rem)}
+.hero h1 em{font-style:normal;color:var(--sol);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--ai);border-radius:99px;z-index:-1;opacity:.55}
+.hero .lead{margin:1.6rem 0 2.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.proof{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:2.8rem;font-size:.9rem;color:var(--mut)}
+.proof b{display:block;color:var(--ink);font-size:1.5rem;letter-spacing:-.03em}
+.stage{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;justify-self:end}
+.stage::before{content:"";position:absolute;inset:6% 0 0 8%;border-radius:36px;background:var(--sol-t)}
+.stage::after{content:"";position:absolute;width:38%;aspect-ratio:1;border-radius:50%;right:-6%;top:-4%;background:var(--acq);opacity:.9;z-index:0}
+.stage>*{position:absolute;z-index:1}
+.s1{left:0;top:12%;width:78%;animation:float 9s ease-in-out infinite}
+.s2{right:-2%;bottom:6%;width:56%;animation:float 11s ease-in-out -3s infinite;--mk-acc:var(--ai)}
+.s3{left:6%;bottom:-2%;width:40%;--mk-fs:10px;animation:float 10s ease-in-out -6s infinite;--mk-acc:var(--acq)}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.stage{justify-self:center}}
+/* logos */
+.logos{border-block:1px solid var(--line);padding-block:1.4rem;display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center;justify-content:space-between;color:var(--mut);font-weight:600;letter-spacing:-.02em}
+.logos span:first-child{font-weight:500;font-size:.85rem;letter-spacing:0}
+/* intro */
+.intro{padding-block:clamp(4rem,9vw,8rem);display:grid;grid-template-columns:1fr 2fr;gap:2rem}
+.intro p:not(.eyebrow){font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.03em;margin:0;font-weight:500}
+.intro p:not(.eyebrow) span{color:var(--mut)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+/* univers : rangées alternées */
+.uni{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(2rem,5vw,4rem)}
+.uni:nth-of-type(even) .panel{order:-1}
+.uni ul{list-style:none;padding:0;margin:1.6rem 0 2rem;display:grid;gap:.1rem}
+.uni li{padding:.75rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;font-weight:500}
+.uni li span{color:var(--mut);font-weight:400;font-size:.92rem;text-align:right}
+.uni h2{margin:.9rem 0 1rem}
+.panel{border-radius:36px;padding:clamp(1.2rem,3.5vw,3rem);background:var(--t);position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;--mk-acc:var(--c)}
+.panel::before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.16;right:-12%;top:-18%}
+.panel .stack{position:relative;width:100%;display:grid;gap:1rem}
+.panel .over{position:absolute;right:-1%;bottom:-8%;width:46%;transform:rotate(3deg);transition:transform .5s}
+.panel:hover .over{transform:rotate(0) translateY(-8px)}
+.more{font-weight:600;border-bottom:2px solid var(--c);padding-bottom:.15em}
+@media(max-width:900px){.uni{grid-template-columns:1fr}.uni:nth-of-type(even) .panel{order:0}.panel{min-height:0}}
+/* complémentarité */
+.loop{background:var(--ink);color:#fff;border-radius:44px;padding:clamp(2rem,6vw,5rem);margin-block:clamp(3rem,7vw,6rem);position:relative;overflow:hidden}
+.loop::after{content:"";position:absolute;width:520px;aspect-ratio:1;border-radius:50%;right:-180px;bottom:-260px;background:radial-gradient(circle,var(--ai),transparent 65%);opacity:.45}
+.loop .lead{color:#b9c2d8}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;position:relative;z-index:1}
+.chain div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:1.6rem;position:relative}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-1.05rem;top:50%;translate:0 -50%;width:1.6rem;height:1.6rem;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:.85rem;z-index:2}
+.chain b{display:block;font-size:1.35rem;letter-spacing:-.02em;margin:.7rem 0 .4rem}.chain p{margin:0;color:#b9c2d8;font-size:.95rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);display:block}
+@media(max-width:760px){.chain{grid-template-columns:1fr}.chain div:not(:last-child)::after{right:50%;top:auto;bottom:-1.3rem;translate:50% 0;rotate:90deg}}
+/* réalisations */
+.cases{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;margin-top:2.6rem}
+.case{background:var(--surface);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s}
+.case:hover{transform:translateY(-6px)}
+.case .vis{background:var(--t);padding:2rem 2rem 0;--mk-acc:var(--c)}
+.case .vis .mk{border-bottom:0;border-radius:14px 14px 0 0;box-shadow:none}
+.case .txt{padding:1.6rem 2rem 2rem}
+.case .txt p{color:var(--mut);margin:.5rem 0 1.2rem}
+.res{display:flex;gap:2rem;flex-wrap:wrap}.res b{font-size:2rem;letter-spacing:-.04em;display:block;line-height:1}.res span{font-size:.85rem;color:var(--mut)}
+.case .vis.real{padding:0;flex:1;min-height:240px;position:relative}.case .vis.real img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.case.tall{grid-row:span 2}.case.tall .vis{flex:1;display:flex;align-items:flex-end;padding-top:3rem}.case.tall .vis .mk{width:100%;--mk-fs:14px}
+main{overflow-x:clip}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+/* cta */
+.end{margin-block:clamp(3rem,7vw,6rem);border-radius:44px;background:linear-gradient(120deg,var(--sol-t),var(--ai-t) 55%,var(--acq-t));padding:clamp(2.5rem,7vw,6rem);text-align:center}
+.end h2{font-size:clamp(2.2rem,5.5vw,4.6rem);max-width:14em;margin:0 auto 2rem}
+footer{padding-block:2rem 3rem;color:var(--mut);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+/* — greffes : sélecteur d'univers (B), « Vous voulez… » (B), parcours client (C), réalisations honnêtes — */
+.pick3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:-1rem}
+.pick3 a{background:var(--t);border-radius:32px;padding:1.8rem 1.8rem 0;display:flex;flex-direction:column;gap:.7rem;min-height:400px;overflow:hidden;position:relative;transition:transform .35s;--mk-acc:var(--c)}
+.pick3 a:hover{transform:translateY(-6px)}
+.pick3 .q{color:var(--mut);margin:0;max-width:20em}
+.pick3 .go{position:absolute;right:1.4rem;top:1.4rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:rotate .3s,background .3s}
+.pick3 a:hover .go{rotate:-45deg;background:var(--c)}
+.pick3 .mk{margin-top:auto;border-bottom:0;border-radius:14px 14px 0 0;transform:translateY(22px);transition:transform .4s cubic-bezier(.2,.8,.2,1);--mk-fs:11px}
+.pick3 a:hover .mk{transform:translateY(4px)}
+.pick3 h3{padding-right:2.8rem}
+.pick3 small{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.pick3{grid-template-columns:1fr}.pick3 a{min-height:0}}
+.want{padding-block:clamp(3rem,7vw,6rem)}
+.want ul{list-style:none;margin:2.4rem 0 0;padding:0;border-top:1px solid var(--ink)}
+.want li a{display:grid;grid-template-columns:1fr auto auto;gap:1.5rem;align-items:center;padding:1.25rem .4rem;border-bottom:1px solid var(--line);font-size:clamp(1.1rem,2.2vw,1.7rem);font-weight:500;letter-spacing:-.025em;transition:padding .25s,background .25s}
+.want li a:hover{padding-left:1.4rem;background:var(--t)}
+.want small{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.35em .9em;border-radius:99px;background:var(--t);white-space:nowrap}
+.want li a:hover small{background:var(--surface)}
+@media(max-width:700px){.want li a{grid-template-columns:1fr auto}.want small{display:none}}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;border-top:1px solid rgba(255,255,255,.25);position:relative;z-index:1}
+.tl div{padding:1.5rem 1.4rem 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.tl time{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#b9c2d8}
+.tl b{display:block;font-size:1.35rem;letter-spacing:-.02em;margin:.4rem 0}.tl p{margin:0;color:#b9c2d8;font-size:.94rem}
+.tl small{display:inline-block;margin-top:.8rem;font-size:.74rem;font-weight:600;padding:.25em .8em;border-radius:99px;background:rgba(255,255,255,.1)}
+@media(max-width:820px){.tl{grid-template-columns:1fr 1fr;row-gap:2rem}}
+.badge{display:inline-block;font-size:.72rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:.3em .85em;border-radius:99px;background:#dff7e6;color:#12683a}
+.badge.study{background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.sig{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem 1.6rem;align-items:center;width:100%;box-shadow:0 24px 50px -28px rgba(11,20,48,.4)}
+.sig .lg{font:italic 600 2.2rem/1 Georgia,serif;color:#5b8fd6;border-right:2px solid var(--line);padding-right:1.6rem}
+.sig b{font-style:italic;font-size:1.1rem;letter-spacing:-.02em;line-height:1.2;display:block}
+.sig .g{display:inline-flex;align-items:center;gap:.7rem;margin-top:.8rem;background:#1f2f7a;color:#fff;border-radius:99px;padding:.5rem 1.2rem .5rem .5rem;font-weight:600;font-size:.9rem}
+.sig .g i{width:1.7rem;height:1.7rem;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);display:block;border:3px solid #fff}
+.sig .bd{grid-column:span 2;border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;font-size:.76rem;font-weight:650}
+.sig .bd span{padding:.4em .9em;border-radius:10px;background:var(--bg)}
+@media(max-width:560px){.sig{grid-template-columns:1fr}.sig .lg{border:0;padding:0}.sig .bd{grid-column:auto}}
+.case .vis.alta{padding:2rem;display:grid;place-items:center;background:var(--acq-t);flex:1}
+.cases3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.4rem}
+.cases3 .case .vis.real{min-height:0;aspect-ratio:3/2;flex:none}
+@media(max-width:860px){.cases3{grid-template-columns:1fr}}
+</style>
+<link id="marine" rel="stylesheet" href="assets/marine.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/theme.js"></script>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/contact.css">
+</head>
+<body>
+<header><div class="w nav"><a class="brandlink" href="index.html" data-tip="Accueil"><img src="assets/logo-dreamsbox-blanc.png" alt="Digital Dreamsbox" style="height:38px;width:auto;display:block"></a>
+<nav><a href="acquisition.html">Acquisition</a><a href="automatisation.html">Automatisation</a><a href="outils.html">Outils</a><a href="realisations.html">Réalisations</a></nav>
+<a class="btn" href="#contact">Parler de votre projet <i>→</i></a></div></header>
+
+<main>
+<section class="w hero">
+  <div>
+    <p class="eyebrow">Agence · Sarrebourg, Moselle</p>
+    <h1 style="margin-top:1.2rem">L'agence qui <em>accompagne</em> les PME de Moselle.</h1>
+    <p class="lead">Entreprises artisanales, commerces, sociétés de services : on vous apporte des clients, on vous fait gagner du temps et on vous équipe d'outils faits pour votre métier. Un seul interlocuteur, sans jargon.</p>
+    <div class="cta"><a class="btn" href="#contact">Parler de votre projet <i>→</i></a><a class="btn ghost" href="#methode">Voir comment on travaille</a></div>
+    <div class="proof"><div><b>Basés à Sarrebourg</b>en Moselle (57)</div><div><b>Moselle, Grand Est</b>et à distance partout en France</div><div><b>2 à 3 semaines</b>délai moyen d'un site</div></div>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="s1" data-mock="dash"></div><div class="s2" data-mock="chat"></div><div class="s3" data-mock="kpi"></div></div>
+</section>
+
+<section class="w" aria-label="Choisir une offre"><div class="pick3">
+  <a href="acquisition.html" style="--c:var(--acq);--t:var(--acq-t)"><span class="go">→</span><small>Trouver des clients</small><h3>Acquisition</h3><p class="q">« Je veux plus de demandes qualifiées. »</p><div data-mock="serp"></div></a>
+  <a href="automatisation.html" style="--c:var(--ai);--t:var(--ai-t)"><span class="go">→</span><small>Gagner du temps</small><h3>Automatisation</h3><p class="q">« Je veux arrêter de perdre du temps. »</p><div data-mock="chat"></div></a>
+  <a href="outils.html" style="--c:var(--sol);--t:var(--sol-t)"><span class="go">→</span><small>Outils sur mesure</small><h3>Outils</h3><p class="q">« Je veux un outil fait pour mon métier. »</p><div data-mock="erp"></div></a>
+</div></section>
+
+<section class="w intro" data-reveal>
+  <p class="eyebrow">Le constat</p>
+  <p>Vous faites du beau travail. Le problème : vos prochains clients ne le savent pas encore. <span>Et quand ils vous trouvent, personne n'a le temps de répondre vite. Nous traitons les deux.</span></p>
+</section>
+
+<div id="univers" class="w">
+<section class="uni" data-reveal style="--c:var(--acq);--t:var(--acq-t)">
+  <div><p class="eyebrow">Acquisition</p><h2>Être trouvé, choisi, rappelé.</h2><p class="lead">Sites, identités de marque, référencement et campagnes. Chaque euro investi se lit dans un tableau de bord.</p>
+  <ul><li>Sites web &amp; identité<span>vitrine, e-commerce, refonte</span></li><li>Référencement &amp; contenus<span>Apparaître sur Google et dans les réponses de l'IA</span></li><li>Publicité<span>Google Ads, Facebook, Instagram</span></li><li>Mesure<span>suivi des résultats, tableaux de bord</span></li></ul>
+  <a class="more" href="acquisition.html">Découvrir l'offre Acquisition →</a></div>
+  <div class="panel"><div class="stack"><div data-mock="site"></div><div class="over" data-mock="ad"></div></div></div>
+</section>
+<section class="uni" data-reveal style="--c:var(--ai);--t:var(--ai-t)">
+  <div><p class="eyebrow">Automatisation</p><h2>Les tâches répétitives se font toutes seules.</h2><p class="lead">Automatisations, assistants IA et connexions entre vos outils. Vos équipes gardent la main, la machine fait la saisie.</p>
+  <ul><li>Automatisations<span>devis, relances, factures</span></li><li>Assistants IA<span>branchés sur vos données</span></li><li>Connexions d'outils<span>carnet clients, compta, agenda, e-mail</span></li><li>Formation<span>prise en main par vos équipes</span></li></ul>
+  <a class="more" href="automatisation.html">Découvrir l'offre Automatisation →</a></div>
+  <div class="panel"><div class="stack"><div data-mock="flow"></div><div class="over" data-mock="tasks" style="--mk-fs:10px;width:52%"></div></div></div>
+</section>
+<section class="uni" data-reveal style="--c:var(--sol);--t:var(--sol-t)">
+  <div><p class="eyebrow">Outils</p><h2>Des logiciels à la mesure de votre métier.</h2><p class="lead">Un CRM (le carnet qui garde vos clients, vos devis et vos relances au même endroit), un ERP (l'outil qui gère commandes, stock et planning), des applications pour le terrain, des tableaux de bord. Conçus autour de vos étapes.</p>
+  <ul><li>CRM sur mesure<span>clients, devis, relances</span></li><li>Gestion d'entreprise (ERP)<span>commandes, stock, planning</span></li><li>Applications<span>web et mobile</span></li><li>Tableaux de bord<span>pilotage en temps réel</span></li></ul>
+  <a class="more" href="outils.html">Découvrir l'offre Outils →</a></div>
+  <div class="panel"><div class="stack"><div data-mock="crm"></div><div class="over" data-mock="phone" style="width:32%;top:26%;bottom:auto;--mk-fs:1.88cqw"></div></div></div>
+</section>
+</div>
+
+
+<section class="w want" style="--t:var(--sol-t)">
+  <p class="eyebrow">Par où commencer</p><h2 style="margin-top:1rem">Vous voulez…</h2>
+  <ul>
+    <li style="--t:var(--acq-t);--c:var(--acq)"><a href="acquisition.html">… un site qui ramène des devis, pas seulement des visites<small>Acquisition</small><span>→</span></a></li>
+    <li style="--t:var(--acq-t);--c:var(--acq)"><a href="acquisition.html">… plus d'avis Google, sans avoir à les réclamer<small>Acquisition</small><span>→</span></a></li>
+    <li style="--t:var(--ai-t);--c:var(--ai)"><a href="automatisation.html">… ne plus ressaisir trois fois la même information<small>Automatisation</small><span>→</span></a></li>
+    <li style="--t:var(--ai-t);--c:var(--ai)"><a href="automatisation.html">… répondre aux demandes le soir et le week-end<small>Automatisation</small><span>→</span></a></li>
+    <li style="--t:var(--sol-t);--c:var(--sol)"><a href="outils.html">… remplacer vos tableurs par un vrai outil<small>Outils</small><span>→</span></a></li>
+    <li style="--t:var(--sol-t);--c:var(--sol)"><a href="outils.html">… suivre votre activité depuis un seul écran<small>Outils</small><span>→</span></a></li>
+  </ul>
+</section>
+
+<section id="cas" class="w"><a class="real-link" href="realisations.html" data-reveal><div><p class="eyebrow">Réalisations</p><h3 style="margin-top:.8rem">Voir ce qu'on a déjà construit</h3><p>Sites, identités de marque, visuels : nos créations en détail.</p></div><div class="rl-prev" aria-hidden="true"><img src="assets/realisations/table-marche.jpg" alt=""><img src="assets/realisations/share-music.jpg" alt=""><img src="assets/realisations/best-burger.jpg" alt=""></div><span class="go">→</span></a></section>
+
+<section class="w about" id="equipe" data-reveal>
+  <div class="about-txt"><p class="eyebrow">L'agence</p><h2 style="margin:1rem 0 1.2rem">Une équipe basée en Moselle.</h2>
+  <p class="lead">Digital Dreamsbox est un studio indépendant basé à Sarrebourg. On accompagne les PME, artisanales ou non, sur ce qui les rend visibles, plus efficaces et mieux équipées. Pas de stagiaire en première ligne, un seul interlocuteur du début à la fin.</p>
+  <p>Vous pouvez nous confier une prestation ponctuelle, c'est possible. Mais on préfère vous accompagner, parce que la plupart des gens préfèrent l'être : comprendre ce qu'on met en place, avoir un suivi, être rassurés et guidés.</p>
+  <ul class="ticks"><li>On vous explique ce qu'on fait avec des mots simples, pas du jargon.</li><li>Un seul interlocuteur, du cadrage à la mise en ligne.</li><li>90 jours de suivi après la livraison.</li><li>Un échange de 30 minutes, sans engagement. Si on n'est pas la bonne agence pour vous, on vous le dit.</li></ul></div>
+  <div class="about-team"><figure><img src="assets/equipe/equipe-lucas-800.webp" alt="Lucas, CEO et directeur commercial" loading="lazy"><figcaption><b>Lucas</b>CEO · Directeur commercial</figcaption></figure><figure><img src="assets/equipe/equipe-leo-800.webp" alt="Léo, CEO et directeur artistique" loading="lazy"><figcaption><b>Léo</b>CEO · Directeur artistique</figcaption></figure></div>
+</section>
+<section class="w zone" data-reveal><div class="zone-txt"><p class="eyebrow">Où on travaille</p><h3>Au cœur de la Moselle, et partout où vous êtes.</h3><p>On est basés à Sarrebourg et on accompagne en priorité les entreprises de Moselle et du Grand Est, avec des rendez-vous sur place. On travaille aussi à distance avec des entreprises dans toute la France.</p><p class="zone-h">Joignables de 8 h à 19 h · réponse écrite sous 2 heures ouvrées</p></div>
+<svg class="zone-map" viewBox="-10 -18 570 363" role="img" aria-label="Sarrebourg au centre, avec Metz, Nancy, Sarreguemines, Phalsbourg et Strasbourg placées selon leur position réelle, et toute la France à distance"><g class="spokes"><path pathLength="1" d="M252 176 L25 21"/><path pathLength="1" d="M252 176 L25 192"/><path pathLength="1" d="M252 176 L259 25"/><path pathLength="1" d="M252 176 L330 152"/><path pathLength="1" d="M252 176 L436 236"/><path pathLength="1" d="M252 176 L252 300"/></g><g class="nodes"><circle cx="25" cy="21" r="4"/><circle cx="25" cy="192" r="4"/><circle cx="259" cy="25" r="4"/><circle cx="330" cy="152" r="4"/><circle cx="436" cy="236" r="4"/><circle cx="252" cy="300" r="4"/></g><g class="labels"><text x="25" y="6" text-anchor="middle">Metz</text><text x="25" y="218" text-anchor="middle">Nancy</text><text x="259" y="10" text-anchor="middle">Sarreguemines</text><text x="342" y="146" text-anchor="start">Phalsbourg</text><text x="436" y="262" text-anchor="middle">Strasbourg</text><text x="252" y="326" text-anchor="middle">Et à distance, toute la France</text></g><g class="pin-g" transform="translate(252 176) scale(.8) translate(-252 -200)"><ellipse class="pin-sh" cx="252" cy="200" rx="9" ry="3"/><path class="pin" d="M252 200 C240 186 232 176 232 166 A20 20 0 1 1 272 166 C272 176 264 186 252 200 Z"/><circle class="pin-dot" cx="252" cy="166" r="7.5"/></g><text class="home" x="252" y="208" text-anchor="middle">Sarrebourg</text></svg></section>
+<section class="w methode" id="methode" data-reveal><p class="eyebrow">La méthode</p><h2 style="margin:1rem 0 .8rem">Quatre étapes, zéro flou.</h2><p class="lead" style="max-width:40em">Une méthode visible vaut mieux qu'un long discours. Vous savez à chaque instant où en est le projet, ce qui est attendu de vous et ce qui sort.</p>
+<ol class="steps"><li><span>01</span><h3>Cadrage</h3><p>On comprend votre activité, vos clients, vos contraintes. On formalise ce qui vous différencie vraiment : pas ce que vous croyez vendre, ce que vos clients viennent chercher.</p><ul><li>Échange de cadrage</li><li>Analyse de l'existant</li><li>Document écrit</li></ul></li>
+<li><span>02</span><h3>Plan</h3><p>Un plan d'attaque écrit : ce qu'on fait en premier, ce qu'on garde pour plus tard. Vous validez avant qu'on produise quoi que ce soit.</p><ul><li>Plan écrit</li><li>Recommandation claire</li><li>Brief validé ensemble</li></ul></li>
+<li><span>03</span><h3>Mise en place</h3><p>Design, textes, développement, réglages. Des points réguliers, des livraisons expliquées : rien n'est envoyé sans explication.</p><ul><li>Maquettes à valider</li><li>Points réguliers</li><li>Vos retours pris en compte</li></ul></li>
+<li><span>04</span><h3>Mise en service et suivi</h3><p>Mise en ligne, fiche Google, campagnes, automatisations, outils. On ne disparaît pas après la livraison : suivi et ajustements pendant 90 jours.</p><ul><li>Mise en ligne et vérification</li><li>Suivi des demandes</li><li>Tableau de bord mensuel</li></ul></li></ol></section>
+<section class="w faq faqx" id="faq" data-reveal><p class="eyebrow">Questions fréquentes</p><h2 style="margin:1rem 0 1.4rem">Les questions qu'on nous pose.</h2><div class="faq-bar"><div class="faq-tabs" role="tablist"><button type="button" aria-selected="true">Prix et devis</button><button type="button" aria-selected="false">Délais et déroulement</button><button type="button" aria-selected="false">Site web et Google</button><button type="button" aria-selected="false">Publicité et nouveaux clients</button><button type="button" aria-selected="false">Automatisation</button><button type="button" aria-selected="false">Outils sur mesure</button><button type="button" aria-selected="false">Accompagnement et agence</button></div><div class="faq-nav"><button type="button" class="faq-prev" aria-label="Thème précédent">←</button><button type="button" class="faq-next" aria-label="Thème suivant">→</button></div></div><div class="faq-track"><div class="faq-panel"><div><details><summary>Combien ça coûte ?</summary><p>Chaque projet est chiffré sur devis, parce que chaque entreprise est différente. Après un échange de 30 minutes sans engagement, vous recevez un devis détaillé sous 48 h.</p></details><details><summary>Pourquoi n&#x27;affichez-vous pas de prix ?</summary><p>Un prix affiché ne dirait rien de ce dont vous avez besoin. Entre un site de quelques pages et un projet avec réservation en ligne, ce n&#x27;est pas le même travail. On préfère comprendre votre activité, puis vous donner un chiffre qui correspond à votre cas.</p></details></div><div><details><summary>Y a-t-il un engagement après le premier échange ?</summary><p>Non. L&#x27;échange de 30 minutes est sans engagement. Si on n&#x27;est pas la bonne agence pour vous, on vous le dit.</p></details><details><summary>Y a-t-il des frais cachés ?</summary><p>Le devis détaille ce qui est inclus. L&#x27;objectif est qu&#x27;il n&#x27;y ait aucune surprise à la livraison.</p></details></div></div><div class="faq-panel"><div><details><summary>Combien de temps faut-il pour créer un site ?</summary><p>Comptez en moyenne 2 à 3 semaines. Si vous fournissez les textes et les photos à l&#x27;avance, c&#x27;est plus rapide. Le calendrier précis est posé au début du projet.</p></details><details><summary>Comment se passe un projet, de A à Z ?</summary><p>Quatre étapes : le cadrage (on comprend votre activité), le plan (on décide quoi faire en premier), la mise en place, puis la mise en service avec un suivi de 90 jours.</p></details></div><div><details><summary>Qui sera mon interlocuteur ?</summary><p>Une seule personne, du cadrage à la mise en ligne. Vous n&#x27;avez pas à répéter la même chose à trois personnes.</p></details><details><summary>Qu&#x27;est-ce que je dois préparer ?</summary><p>Rien d&#x27;obligatoire pour le premier échange. Ensuite, vos textes, vos photos et votre logo si vous en avez. Sinon on vous guide, ou on s&#x27;en charge.</p></details></div></div><div class="faq-panel"><div><details><summary>Pourquoi mon site ne ramène personne ?</summary><p>Souvent parce qu&#x27;il existe mais que personne ne le trouve : pas de référencement local, pas de structure pensée pour que le visiteur appelle ou demande un devis. On repart d&#x27;une base solide.</p></details><details><summary>C&#x27;est quoi le référencement (SEO) ?</summary><p>C&#x27;est tout ce qui fait apparaître votre entreprise sur Google quand un client cherche votre métier près de chez lui. Textes, structure du site, fiche Google, avis.</p></details></div><div><details><summary>Peut-on apparaître dans ChatGPT et les assistants IA ?</summary><p>On organise votre site et vos informations pour que ces outils comprennent ce que vous faites et puissent vous citer. Personne ne peut garantir une place, mais on met toutes les chances de votre côté.</p></details><details><summary>Vous vous occupez de ma fiche Google ?</summary><p>Oui. La fiche Google de votre entreprise fait partie de la mise en service : informations, photos, catégories, et les avis des clients.</p></details><details><summary>Le site m&#x27;appartiendra-t-il ?</summary><p>Oui, vous restez propriétaire de votre site. On peut ensuite s&#x27;occuper de ses évolutions, on en parle ensemble.</p></details></div></div><div class="faq-panel"><div><details><summary>Comment fonctionne Google Ads pour une entreprise locale ?</summary><p>Votre annonce apparaît quand une personne tape une recherche liée à votre métier dans votre zone. On structure les campagnes pour générer des appels et des demandes de devis, pas du trafic pour faire joli.</p></details><details><summary>Comment savoir si ça marche ?</summary><p>On suit les demandes reçues et ce que chacune coûte. Vous voyez les chiffres dans un tableau de bord simple, sans jargon.</p></details></div><div><details><summary>J&#x27;ai déjà essayé Google Ads, ça a brûlé du budget. Pourquoi ce serait différent ?</summary><p>Lancer une campagne sans cadrage, c&#x27;est payer pour rien. On commence par comprendre qui vous voulez atteindre, puis on suit chaque euro dépensé.</p></details><details><summary>Combien de temps avant les premières demandes ?</summary><p>Cela dépend du métier, de la zone et du budget. On vous donne une estimation honnête après l&#x27;échange, pas une promesse.</p></details></div></div><div class="faq-panel"><div><details><summary>C&#x27;est quoi une automatisation ?</summary><p>C&#x27;est une tâche répétitive que l&#x27;ordinateur fait à votre place : répondre à une demande, créer la fiche client, préparer un devis, relancer. Vous gardez la décision, la machine fait la manutention.</p></details><details><summary>Faut-il changer les outils que j&#x27;utilise ?</summary><p>Non. On relie ceux que vous avez déjà : messagerie, agenda, carnet clients (CRM), comptabilité, tableurs.</p></details></div><div><details><summary>L&#x27;IA peut-elle écrire à mes clients sans que je le sache ?</summary><p>Non. On met en place des règles pour que rien ne parte sans votre accord. Vous choisissez ce qui est automatique et ce que vous voulez relire.</p></details><details><summary>Par quoi commence-t-on ?</summary><p>Par la tâche qui vous coûte le plus de temps. On l&#x27;automatise, on mesure le gain, puis on passe à la suivante.</p></details></div></div><div class="faq-panel"><div><details><summary>C&#x27;est quoi un CRM ? Un ERP ?</summary><p>Un CRM est le carnet qui garde vos clients, vos devis et vos relances au même endroit. Un ERP gère les commandes, le stock, les achats et le planning. L&#x27;un et l&#x27;autre peuvent être faits à la mesure de votre métier.</p></details><details><summary>Pourquoi sur mesure plutôt qu&#x27;un logiciel du commerce ?</summary><p>Parce qu&#x27;un logiciel standard vous oblige à travailler comme lui. Un outil sur mesure suit vos étapes et votre vocabulaire. Vous en restez propriétaire.</p></details></div><div><details><summary>Que deviennent mes données actuelles ?</summary><p>On reprend vos données (tableurs, anciens fichiers) lors de la mise en service, pour que vous ne repartiez pas de zéro.</p></details><details><summary>Qui s&#x27;occupe de la maintenance ?</summary><p>On reste disponibles après la mise en service : correction, nouvelles fonctions et hébergement si vous le souhaitez.</p></details></div></div><div class="faq-panel"><div><details><summary>Pourquoi préférez-vous accompagner plutôt que livrer et partir ?</summary><p>Parce que la plupart des gens préfèrent comprendre ce qu&#x27;on met en place, avoir un suivi et être rassurés. On reste donc avec vous : 90 jours de suivi après la livraison.</p></details><details><summary>Travaillez-vous hors de Moselle ?</summary><p>Oui. On est basés à Sarrebourg et on accompagne surtout la Moselle et le Grand Est, avec des rendez-vous sur place. On travaille aussi à distance avec des entreprises dans toute la France.</p></details></div><div><details><summary>Qui est derrière l&#x27;agence ?</summary><p>Une équipe basée à Sarrebourg, en Moselle, avec Lucas à la direction commerciale et Léo à la direction artistique.</p></details><details><summary>Quand pouvez-vous me répondre ?</summary><p>Nous sommes joignables de 8 h à 19 h au 06 88 84 81 45. On vous répond sous 2 heures ouvrées, sur WhatsApp comme par e-mail.</p></details></div></div></div><p class="faq-more"><span>Une réponse vous manque ? Réponse sous 2 heures ouvrées.</span><a href="https://wa.me/33688848145?text=Bonjour%2C%20j%27ai%20une%20question%20%3A%20" class="btn wa" target="_blank" rel="noopener">Poser une question</a></p></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque projet est chiffré sur devis, parce que chaque entreprise est différente. Après un échange de 30 minutes sans engagement, vous recevez un devis détaillé sous 48 h."}}, {"@type": "Question", "name": "Pourquoi n'affichez-vous pas de prix ?", "acceptedAnswer": {"@type": "Answer", "text": "Un prix affiché ne dirait rien de ce dont vous avez besoin. Entre un site de quelques pages et un projet avec réservation en ligne, ce n'est pas le même travail. On préfère comprendre votre activité, puis vous donner un chiffre qui correspond à votre cas."}}, {"@type": "Question", "name": "Y a-t-il un engagement après le premier échange ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'échange de 30 minutes est sans engagement. Si on n'est pas la bonne agence pour vous, on vous le dit."}}, {"@type": "Question", "name": "Y a-t-il des frais cachés ?", "acceptedAnswer": {"@type": "Answer", "text": "Le devis détaille ce qui est inclus. L'objectif est qu'il n'y ait aucune surprise à la livraison."}}, {"@type": "Question", "name": "Combien de temps faut-il pour créer un site ?", "acceptedAnswer": {"@type": "Answer", "text": "Comptez en moyenne 2 à 3 semaines. Si vous fournissez les textes et les photos à l'avance, c'est plus rapide. Le calendrier précis est posé au début du projet."}}, {"@type": "Question", "name": "Comment se passe un projet, de A à Z ?", "acceptedAnswer": {"@type": "Answer", "text": "Quatre étapes : le cadrage (on comprend votre activité), le plan (on décide quoi faire en premier), la mise en place, puis la mise en service avec un suivi de 90 jours."}}, {"@type": "Question", "name": "Qui sera mon interlocuteur ?", "acceptedAnswer": {"@type": "Answer", "text": "Une seule personne, du cadrage à la mise en ligne. Vous n'avez pas à répéter la même chose à trois personnes."}}, {"@type": "Question", "name": "Qu'est-ce que je dois préparer ?", "acceptedAnswer": {"@type": "Answer", "text": "Rien d'obligatoire pour le premier échange. Ensuite, vos textes, vos photos et votre logo si vous en avez. Sinon on vous guide, ou on s'en charge."}}, {"@type": "Question", "name": "Pourquoi mon site ne ramène personne ?", "acceptedAnswer": {"@type": "Answer", "text": "Souvent parce qu'il existe mais que personne ne le trouve : pas de référencement local, pas de structure pensée pour que le visiteur appelle ou demande un devis. On repart d'une base solide."}}, {"@type": "Question", "name": "C'est quoi le référencement (SEO) ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est tout ce qui fait apparaître votre entreprise sur Google quand un client cherche votre métier près de chez lui. Textes, structure du site, fiche Google, avis."}}, {"@type": "Question", "name": "Peut-on apparaître dans ChatGPT et les assistants IA ?", "acceptedAnswer": {"@type": "Answer", "text": "On organise votre site et vos informations pour que ces outils comprennent ce que vous faites et puissent vous citer. Personne ne peut garantir une place, mais on met toutes les chances de votre côté."}}, {"@type": "Question", "name": "Vous vous occupez de ma fiche Google ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La fiche Google de votre entreprise fait partie de la mise en service : informations, photos, catégories, et les avis des clients."}}, {"@type": "Question", "name": "Le site m'appartiendra-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, vous restez propriétaire de votre site. On peut ensuite s'occuper de ses évolutions, on en parle ensemble."}}, {"@type": "Question", "name": "Comment fonctionne Google Ads pour une entreprise locale ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre annonce apparaît quand une personne tape une recherche liée à votre métier dans votre zone. On structure les campagnes pour générer des appels et des demandes de devis, pas du trafic pour faire joli."}}, {"@type": "Question", "name": "Comment savoir si ça marche ?", "acceptedAnswer": {"@type": "Answer", "text": "On suit les demandes reçues et ce que chacune coûte. Vous voyez les chiffres dans un tableau de bord simple, sans jargon."}}, {"@type": "Question", "name": "J'ai déjà essayé Google Ads, ça a brûlé du budget. Pourquoi ce serait différent ?", "acceptedAnswer": {"@type": "Answer", "text": "Lancer une campagne sans cadrage, c'est payer pour rien. On commence par comprendre qui vous voulez atteindre, puis on suit chaque euro dépensé."}}, {"@type": "Question", "name": "Combien de temps avant les premières demandes ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du métier, de la zone et du budget. On vous donne une estimation honnête après l'échange, pas une promesse."}}, {"@type": "Question", "name": "C'est quoi une automatisation ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est une tâche répétitive que l'ordinateur fait à votre place : répondre à une demande, créer la fiche client, préparer un devis, relancer. Vous gardez la décision, la machine fait la manutention."}}, {"@type": "Question", "name": "Faut-il changer les outils que j'utilise ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. On relie ceux que vous avez déjà : messagerie, agenda, carnet clients (CRM), comptabilité, tableurs."}}, {"@type": "Question", "name": "L'IA peut-elle écrire à mes clients sans que je le sache ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. On met en place des règles pour que rien ne parte sans votre accord. Vous choisissez ce qui est automatique et ce que vous voulez relire."}}, {"@type": "Question", "name": "Par quoi commence-t-on ?", "acceptedAnswer": {"@type": "Answer", "text": "Par la tâche qui vous coûte le plus de temps. On l'automatise, on mesure le gain, puis on passe à la suivante."}}, {"@type": "Question", "name": "C'est quoi un CRM ? Un ERP ?", "acceptedAnswer": {"@type": "Answer", "text": "Un CRM est le carnet qui garde vos clients, vos devis et vos relances au même endroit. Un ERP gère les commandes, le stock, les achats et le planning. L'un et l'autre peuvent être faits à la mesure de votre métier."}}, {"@type": "Question", "name": "Pourquoi sur mesure plutôt qu'un logiciel du commerce ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu'un logiciel standard vous oblige à travailler comme lui. Un outil sur mesure suit vos étapes et votre vocabulaire. Vous en restez propriétaire."}}, {"@type": "Question", "name": "Que deviennent mes données actuelles ?", "acceptedAnswer": {"@type": "Answer", "text": "On reprend vos données (tableurs, anciens fichiers) lors de la mise en service, pour que vous ne repartiez pas de zéro."}}, {"@type": "Question", "name": "Qui s'occupe de la maintenance ?", "acceptedAnswer": {"@type": "Answer", "text": "On reste disponibles après la mise en service : correction, nouvelles fonctions et hébergement si vous le souhaitez."}}, {"@type": "Question", "name": "Pourquoi préférez-vous accompagner plutôt que livrer et partir ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la plupart des gens préfèrent comprendre ce qu'on met en place, avoir un suivi et être rassurés. On reste donc avec vous : 90 jours de suivi après la livraison."}}, {"@type": "Question", "name": "Travaillez-vous hors de Moselle ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. On est basés à Sarrebourg et on accompagne surtout la Moselle et le Grand Est, avec des rendez-vous sur place. On travaille aussi à distance avec des entreprises dans toute la France."}}, {"@type": "Question", "name": "Qui est derrière l'agence ?", "acceptedAnswer": {"@type": "Answer", "text": "Une équipe basée à Sarrebourg, en Moselle, avec Lucas à la direction commerciale et Léo à la direction artistique."}}, {"@type": "Question", "name": "Quand pouvez-vous me répondre ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous sommes joignables de 8 h à 19 h au 06 88 84 81 45. On vous répond sous 2 heures ouvrées, sur WhatsApp comme par e-mail."}}]}</script>
+<div class="w"><section id="contact" class="end" data-reveal>
+  <h2>Racontez-nous ce qui vous freine. On vous dit par où commencer.</h2>
+  <p class="end-p">Un échange de 30 minutes, sans engagement. Vous repartez avec une recommandation claire. Si on n'est pas la bonne agence pour vous, on vous le dit.</p>
+  <div class="cta" style="justify-content:center"><a class="btn" href="tel:+33688848145">Appeler directement</a><a class="btn ghost" href="assets/digital-dreamsbox.vcf" download>Ajouter au contact</a><a class="btn ghost" href="#">Demander un devis</a></div>
+  <p class="end-h">Joignables de 8 h à 19 h · Réponse écrite sous 2 heures ouvrées</p>
+</section>
+</div>
+</main>
+<footer class="site-foot"><div class="w"><div class="foot-grid">
+<div class="foot-brand"><img src="assets/logo-dreamsbox-blanc.png" alt="Digital Dreamsbox" style="height:40px;width:auto;display:block"><p>Agence de marque et de design visuel à Sarrebourg, en Moselle. Pour les PME de Moselle et du Grand Est, et à distance partout en France.</p></div>
+<div><h4>Nos offres</h4><a href="acquisition.html">Acquisition</a><a href="automatisation.html">Automatisation</a><a href="outils.html">Outils</a></div>
+<div><h4>L'agence</h4><a href="realisations.html">Réalisations</a><a href="indisponible.html">Journal</a><a href="index.html#equipe">Qui sommes-nous</a><a href="index.html#faq">Questions fréquentes</a></div>
+<div><h4>Nous joindre</h4><a href="tel:+33688848145">06 88 84 81 45</a><a href="mailto:contact@digitaldreamsbox.com">contact@digitaldreamsbox.com</a><span>Sarrebourg, 57400</span><span>Joignables de 8 h à 19 h</span><div class="foot-soc"><a href="https://www.youtube.com/@DigitalDreamsbox" rel="noopener">YouTube</a><a href="https://www.instagram.com/digital_dreamsbox/" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/digital-dreamsbox-749b29371" rel="noopener">LinkedIn</a></div></div>
+</div><div class="foot-legal"><span>© 2026 Digital Dreamsbox. Tous droits réservés.</span><span><a href="indisponible.html">Mentions légales</a> · <a href="indisponible.html">Politique de confidentialité</a> · <a href="indisponible.html">CGV</a></span></div></div></footer>
+<script src="assets/mock.js"></script>
+<script src="assets/contact.js"></script>
+<script src="assets/faq.js"></script>
+</body>
+</html>

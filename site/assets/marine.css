@@ -1,0 +1,203 @@
+/* V2 « Marine » : thème sombre aux couleurs de la marque (navy #0B1526, Sky #1D9EE9).
+   Chargé APRÈS les styles de la V1 claire, qu'il surcharge. Pour revenir au clair : retirer ce fichier (ou ouvrir la V1). */
+:root{
+  --bg:#0B1526;--surface:#101F38;--ink:#F2F6FC;--mut:#9FB0C8;--line:rgba(255,255,255,.11);
+  --sky:#1D9EE9;--sky-hi:#5CB9F2;--sky-t:#0F2744;
+  /* une seule couleur d'accent : le Sky, décliné en trois nuances pour distinguer les univers sans casser la marque */
+  --acq:#1D9EE9;--acq-t:#0F2A4A;
+  --ai:#4DB4F0;--ai-t:#0D2A45;
+  --sol:#3D8BEA;--sol-t:#102548;
+  --on-c:#0B1526;
+  --mk-acc:#1D9EE9;--mk-acc2:#5CB9F2;--mk-ink:#0b1430;
+  --hero-bg:var(--bg);--hero-fg:var(--ink);--band-bg:#07101E;--band-fg:#F2F6FC;
+}
+body{background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(900px 520px at 85% -8%,rgba(29,158,233,.16),transparent 70%),radial-gradient(700px 480px at -10% 38%,rgba(29,158,233,.07),transparent 70%);
+  background-repeat:no-repeat}
+::selection{background:var(--sky);color:#0B1526}
+
+/* boutons : Sky plein, texte marine (contraste 6:1) ; fantôme en contour clair */
+.btn{background:var(--sky);color:#0B1526;border-color:var(--sky)}
+.btn:hover{background:var(--sky-hi);color:#0B1526}
+.btn.ghost,.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
+.btn.ghost:hover,.btn.alt:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+
+/* nav */
+header,.top{background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav nav a:hover{color:var(--sky-hi)}
+.logo::before{background:conic-gradient(from 210deg,var(--sky-hi),var(--sky),#0B5FA0,var(--sky-hi))}
+
+/* accueil : hero */
+.hero h1 em{color:var(--sky-hi)}
+.hero h1 em::after{background:var(--sky);opacity:.45}
+.stage::before{background:linear-gradient(160deg,#12305A,#0D2140);border:1px solid var(--line)}
+.stage::after{background:radial-gradient(circle,rgba(29,158,233,.95),rgba(29,158,233,0) 68%);opacity:.7}
+.logos{border-color:var(--line)}
+
+/* panneaux teintés (univers, cartes, bento) */
+.panel,.pick3 a,.case .vis,.cell.tint,.ba>div:last-child{border:1px solid var(--line)}
+.panel::before{opacity:.28}
+.pick3 a,.panel{background:linear-gradient(165deg,var(--t),#0C1D35)}
+.pick3 .go{background:var(--sky);color:#0B1526}
+.pick3 a:hover .go{background:var(--sky-hi)}
+.pick3 small,.want small{color:var(--sky-hi)}
+.want ul{border-top:1px solid rgba(255,255,255,.3)}
+.want li a:hover{background:rgba(29,158,233,.1)}
+.want small{background:rgba(29,158,233,.14)}
+.want li a:hover small{background:rgba(29,158,233,.28)}
+.more{border-bottom-color:var(--sky)}
+
+/* parcours client : bloc profond avec lueur Sky (remplace le bloc navy plein de la V1, devenu invisible sur fond navy) */
+.loop{background:linear-gradient(135deg,#12305A,#0A1A33 70%);border:1px solid rgba(255,255,255,.12)}
+.loop::after{background:radial-gradient(circle,var(--sky),transparent 65%);opacity:.5}
+.chain div:not(:last-child)::after{background:var(--sky);color:#0B1526}
+.chain div,.tl small{border-color:rgba(255,255,255,.16)}
+.tl{border-top-color:rgba(255,255,255,.3)}
+.tl div::before{background:var(--sky)}
+
+/* réalisations */
+.case{background:var(--surface);border:1px solid var(--line)}
+.case .vis.alta{background:#0F2A4A}
+.badge{background:rgba(29,158,233,.16);color:var(--sky-hi)}
+.badge.study{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.mk-note{color:var(--mut)}
+
+/* fin de page */
+.end{background:linear-gradient(120deg,#12305A,#0E2442 55%,#0B1B33);border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden}
+.end::before{content:"";position:absolute;width:520px;aspect-ratio:1;border-radius:50%;left:50%;top:-330px;translate:-50% 0;background:radial-gradient(circle,rgba(29,158,233,.55),transparent 65%);pointer-events:none}
+.end>*{position:relative}
+:root[data-da="a"] .end,:root:not([data-da]) .end{background:linear-gradient(120deg,#12305A,#0E2442 55%,#0B1B33)}
+.others a{border-color:var(--line)}
+.others a:hover{background:var(--surface)}
+
+/* pages d'univers */
+.u-hero{border-bottom:1px solid var(--line)}
+:root[data-da="a"] .compo::before,:root:not([data-da]) .compo::before{background:linear-gradient(160deg,#12305A,#0D2140);border:1px solid var(--line)}
+:root[data-da="a"] .compo::after,:root:not([data-da]) .compo::after{background:radial-gradient(circle,rgba(29,158,233,.95),rgba(29,158,233,0) 68%);opacity:.7}
+.top nav a[aria-current]{box-shadow:0 2px 0 var(--sky)}
+.cell{border:1px solid var(--line);background:var(--cb,var(--surface))}
+.cell.tint{--cb:linear-gradient(165deg,var(--t),#0C1D35)}
+.cell.dark{--cb:#07101E;--cf:#fff}
+.scene{border-block:1px solid var(--line);background:radial-gradient(700px 400px at 90% 0,rgba(29,158,233,.22),transparent 70%),var(--band-bg)}
+.scene li::before{border-color:var(--sky);color:var(--sky-hi)}
+.ba>div{background:var(--surface);border:1px solid var(--line)}
+.ba>div:last-child{background:linear-gradient(165deg,var(--t),#0C1D35)}
+.ba li::before{color:var(--mut)}.ba>div:last-child li::before{color:var(--sky-hi)}
+.case .v{background:linear-gradient(165deg,var(--t),#0C1D35)}
+.steps div{border-top-color:rgba(255,255,255,.3)}
+.steps div::before{color:var(--sky-hi)}
+
+/* mockups : on les garde CLAIRS, ils ressortent sur le marine. Léger halo pour les décoller du fond. */
+.mk{--mk-shadow:0 30px 70px -28px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.case .vis .mk,.case .v .mk,.pick3 .mk,.cell .mk{--mk-shadow:none}
+
+/* correctifs de contraste : les mockups et la signature Alta restent des cartes claires, leur texte reste marine */
+body,body[data-uni]{--mk-ink:#0b1430}
+.mk,.sig{color:#0b1430}
+.sig .bd span{background:#eef2f8;color:#0b1430}
+.sig .lg{border-right-color:#dfe4ee}
+
+/* ====== V3 : une couleur par univers (sur fond marine), contours blancs sur les éléments sombres ====== */
+:root{
+  --acq:#FF8B5E;--acq-t:#2A1A24;      /* Acquisition : pêche / orangé chaud */
+  --ai:#2FD0C3;--ai-t:#0C2D36;        /* AI & Operations : bleu-vert */
+  --sol:#9B8CFF;--sol-t:#211C4A;      /* Digital Solutions : violet */
+}
+/* panneaux : dégradé marine teinté de la couleur de l'univers (--c), bleu Sky quand aucun univers */
+.panel,.pick3 a,.case .v,.ba>div:last-child{background:linear-gradient(165deg,color-mix(in srgb,var(--c,#1D9EE9) 26%,#0C1D35),#0C1D35 74%)}
+.cell.tint{--cb:linear-gradient(165deg,color-mix(in srgb,var(--c,#1D9EE9) 26%,#0C1D35),#0C1D35 74%)}
+.panel::before{background:var(--c,#1D9EE9);opacity:.3}
+.pick3 .go{background:var(--c,#1D9EE9);color:#0B1526}
+.pick3 a:hover .go{filter:brightness(1.12)}
+.pick3 small{color:var(--c)}
+.want small{color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.want li a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.want li a:hover small{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.more{border-bottom-color:var(--c)}
+.tl div::before{background:var(--c)}
+.tl time{color:var(--c)}
+.steps div::before{color:var(--c)}
+.scene li::before{border-color:var(--c);color:var(--c)}
+.scene{background:radial-gradient(700px 400px at 90% 0,color-mix(in srgb,var(--c,#1D9EE9) 30%,transparent),transparent 70%),var(--band-bg)}
+.ba li::before{color:var(--mut)}.ba>div:last-child li::before{color:var(--c)}
+.top nav a[aria-current]{box-shadow:0 2px 0 var(--c,#1D9EE9)}
+.eyebrow::before{background:var(--c,#1D9EE9)}
+/* héros de l'accueil : trois lueurs (pêche, bleu-vert, violet) sur fond marine */
+.stage::before{background:radial-gradient(55% 45% at 88% 8%,rgba(155,140,255,.55),transparent 70%),radial-gradient(55% 45% at 6% 92%,rgba(255,139,94,.40),transparent 70%),radial-gradient(55% 45% at 86% 92%,rgba(47,208,195,.38),transparent 70%),linear-gradient(160deg,#12305A,#0D2140)}
+.stage::after{background:radial-gradient(circle,rgba(155,140,255,.85),rgba(155,140,255,0) 68%)}
+/* héros des pages d'univers : lueur dans la couleur de l'univers */
+:root[data-da="a"] .compo::before,:root:not([data-da]) .compo::before{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#12305A),#0D2140)}
+:root[data-da="a"] .compo::after,:root:not([data-da]) .compo::after{background:radial-gradient(circle,color-mix(in srgb,var(--c) 90%,transparent),transparent 68%)}
+.end::before{background:radial-gradient(circle,color-mix(in srgb,var(--c,#1D9EE9) 60%,transparent),transparent 65%)}
+.loop::after{background:radial-gradient(circle,#2FD0C3,transparent 65%);opacity:.35}
+.logo::before{background:conic-gradient(from 210deg,var(--ai),var(--sol),var(--acq),var(--ai))}
+.gloss{color:#E5ECF7}
+/* éléments sombres sur fond sombre : fin contour blanc pour qu'ils ne se perdent pas */
+.cell.dark{border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.scene{border-block:1px solid rgba(255,255,255,.24)}
+.chain div,.tl small{border:1px solid rgba(255,255,255,.28)}
+.cell,.case,.ba>div,.real-link{border-color:rgba(255,255,255,.16)}
+.real-link{box-shadow:none;border:1px solid rgba(255,255,255,.16)}
+.real-link .go{background:var(--sky);color:#0B1526}
+
+/* ====== V4 : palette réelle de la marque (étoiles et dégradé du logo, mesurés sur les captures de Lucas) ======
+   bleu roi #3859DE · bleu ciel #4B9CE3 · cyan #69DDE7 · dégradé roi (haut droite) → ciel → cyan → blanc (bas gauche), avec grain */
+:root{
+  --roi:#3859DE;--ciel:#4B9CE3;--cyan:#69DDE7;
+  --roi-txt:#8FA6FF;                              /* bleu roi éclairci pour le texte sur fond marine (contraste) */
+  --acq:#4B9CE3;--acq-t:#102A4A;                  /* Acquisition : bleu ciel */
+  --ai:#69DDE7;--ai-t:#0C2D3A;                    /* Automatisation : cyan */
+  --sol:#3859DE;--sol-t:#14235A;                  /* Outils : bleu roi */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --degrade:linear-gradient(205deg,#3656DC 0%,#3E78DF 24%,#4B9CE3 46%,#69DDE7 78%,#F1FBFB 100%);
+}
+/* le texte coloré d'un univers : la version claire du bleu roi, lisible sur marine */
+body[data-uni="sol"] .gloss b,.pick3 a:nth-child(3) small,.uni:nth-of-type(3) .eyebrow,.tl div:nth-child(3) time{color:var(--roi-txt)}
+.want li[style*="--sol"] small{color:var(--roi-txt)}
+.scene li::before{color:var(--c)}
+body[data-uni="sol"] .scene li::before,body[data-uni="sol"] .steps div::before{color:var(--roi-txt)}
+body[data-uni="sol"] .scene li::before{border-color:var(--roi-txt)}
+.pick3 a:nth-child(3) .go{background:var(--roi);color:#fff}
+/* étoile à quatre branches (celle du logo) à la place du point des surtitres */
+.eyebrow::before,.eye::before{content:"";display:inline-block;width:.95em;height:.95em;border-radius:0;background:var(--c,var(--ciel));
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);margin-right:.1em}
+.eye{display:flex;align-items:center;gap:.6em}
+/* blocs « dégradé de la marque », avec le grain du fichier d'origine */
+.end,:root[data-da="a"] .end,:root:not([data-da]) .end{background:var(--degrade);border:0;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.end::before{content:"";position:absolute;inset:0;width:auto;aspect-ratio:auto;border-radius:0;translate:none;left:0;top:0;background:var(--grain);opacity:.32;mix-blend-mode:soft-light;pointer-events:none;z-index:0}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,38,.28),rgba(11,21,38,.05) 55%,rgba(11,21,38,0));pointer-events:none;z-index:0}
+.end>*{position:relative;z-index:1}
+.end h2{color:#fff;text-shadow:0 2px 24px rgba(10,24,80,.35)}
+.end .btn{background:#fff;color:#0B1526;border-color:#fff}
+.end .btn:hover{background:#0B1526;color:#fff}
+.end .btn.ghost,.end .btn.alt{background:rgba(11,21,38,.22);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.end .btn.ghost:hover,.end .btn.alt:hover{background:#fff;color:#0B1526}
+/* héros de l'accueil et des univers : le dégradé de la marque derrière les maquettes */
+.stage::before{background:var(--degrade);border:0;opacity:.95}
+.stage::after{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 66%);opacity:.5}
+:root[data-da="a"] .compo::before,:root:not([data-da]) .compo::before{background:var(--degrade);border:0}
+:root[data-da="a"] .compo::after,:root:not([data-da]) .compo::after{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 66%);opacity:.5}
+.stage::before,.compo::before{overflow:hidden}
+/* parcours client : marine profond, lueurs dans les trois bleus */
+.loop{background:radial-gradient(520px 320px at 100% 100%,rgba(105,221,231,.30),transparent 70%),radial-gradient(520px 320px at 0 0,rgba(56,89,222,.45),transparent 70%),linear-gradient(135deg,#102A5E,#0A1A33 70%)}
+.loop::after{background:radial-gradient(circle,var(--cyan),transparent 65%);opacity:.22}
+.logo::before{background:conic-gradient(from 210deg,var(--cyan),var(--ciel),var(--roi),var(--cyan))}
+.tl div:nth-child(1)::before,.tl div:nth-child(4)::before{background:var(--ciel)}
+/* panneaux : teinte de l'univers sur marine (bleu ciel, cyan, bleu roi) */
+.panel,.pick3 a,.case .v,.ba>div:last-child{background:linear-gradient(165deg,color-mix(in srgb,var(--c,#4B9CE3) 30%,#0C1D35),#0C1D35 74%)}
+.cell.tint{--cb:linear-gradient(165deg,color-mix(in srgb,var(--c,#4B9CE3) 30%,#0C1D35),#0C1D35 74%)}
+.scene{background:radial-gradient(700px 400px at 90% 0,color-mix(in srgb,var(--c,#4B9CE3) 34%,transparent),transparent 70%),var(--band-bg)}
+.gloss{background:color-mix(in srgb,var(--c,#4B9CE3) 12%,transparent)}
+body[data-uni="sol"] .gloss{background:color-mix(in srgb,var(--roi) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--roi-txt) 45%,transparent)}
+/* cyan (Automatisation) : texte marine sur les éléments pleins pour rester lisible */
+.s2 :is(.mk-msg.me,.mk-btn,.mk-ico),.pick3 a:nth-child(2) :is(.mk-msg.me,.mk-btn,.mk-ico),.uni:nth-of-type(2) :is(.mk-msg.me,.mk-btn,.mk-ico),body[data-uni="ai"] :is(.mk-msg.me,.mk-btn,.mk-ico){color:#0b1430}
+.pick3 a:nth-child(2) .go,.pick3 a:nth-child(2) .go{color:#0B1526}
+
+/* ====== V5 : boutons pleins en bleu roi de la marque, texte blanc (fini le texte marine sur bleu clair) ====== */
+.btn{background:var(--roi);color:#fff;border-color:var(--roi)}
+.btn:hover{background:var(--ciel);color:#fff}
+header .btn{background:var(--roi)}
+.pick3 .go,.real-link .go{background:var(--roi);color:#fff}
+.pick3 a:nth-child(2) .go{background:var(--roi);color:#fff}
+.end .btn{background:#fff;color:#0B1526}
+.site-foot{background:rgba(7,16,30,.55)}
